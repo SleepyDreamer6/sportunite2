@@ -202,7 +202,7 @@ body{
   animation:spot-sway1 9s ease-in-out infinite reverse}
 @keyframes spot-sway1{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
 @keyframes spot-sway2{0%,100%{transform:rotate(3deg)}50%{transform:rotate(-3deg)}}
-.brand-inner{position:relative;z-index:2;max-width:560px;padding:0 20px;text-align:center}
+.brand-inner{position:relative;z-index:2;max-width:560px;padding:0 20px;text-align:center;animation:none}
 .brand-logo{width:min(30vw,120px);aspect-ratio:1;object-fit:contain;
   filter:drop-shadow(0 0 24px rgba(230,32,32,.5));margin-bottom:8px}
 .hero-title{font-family:"Oswald",sans-serif;font-weight:700;text-transform:uppercase;
@@ -219,6 +219,16 @@ body{
 .cta-btn:hover{transform:translateY(-2px);background:#ff2b3b;box-shadow:0 8px 40px rgba(230,32,32,.6)}
 .cta-btn:active{transform:translateY(0)}
 .hero-note{font-family:"Inter",sans-serif;color:#7a5a5a;font-size:12px;letter-spacing:.4px;margin-top:18px}
+/* каскадное проявление элементов старта */
+.brand-inner > *{opacity:0;animation:brandRise .6s var(--ease) both}
+.brand-inner > :nth-child(1){animation-delay:.15s}
+.brand-inner > :nth-child(2){animation-delay:.33s}
+.brand-inner > :nth-child(3){animation-delay:.51s}
+.brand-inner > :nth-child(4){animation-delay:.69s}
+.brand-inner > :nth-child(5){animation-delay:.87s}
+.brand-inner > :nth-child(6){animation-delay:1.05s}
+@keyframes brandRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.brand-inner > *{opacity:1!important;animation:none!important}}
 
 </style>
 </head>
